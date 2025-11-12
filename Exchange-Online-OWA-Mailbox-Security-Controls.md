@@ -149,3 +149,291 @@ Schema example:
 ---
 
 _Last updated: generated for the `asd-owamail-get.ps1` script to accompany the HTML/CSV outputs._
+
+---
+
+## Detailed security controls and PowerShell (per setting)
+The sections below mirror the style used in other security control pages: each control includes the recommendation, what it does, how to check it, and how to configure it using Exchange Online PowerShell. Replace `$policy` with the target OWA mailbox policy name (for example, `OwaMailboxPolicy-Default`).
+
+> Check pattern
+> ```powershell
+> Get-OwaMailboxPolicy -Identity $policy | Format-List <SettingName>
+> ```
+> Configure pattern
+> ```powershell
+> Set-OwaMailboxPolicy -Identity $policy -<SettingName> <Value>
+> ```
+
+### InstantMessagingEnabled
+- Recommended: `true`
+- Rationale: Enable integrated presence and chat where permitted.
+- Check:
+```powershell
+Get-OwaMailboxPolicy -Identity $policy | fl InstantMessagingEnabled
+```
+- Configure:
+```powershell
+Set-OwaMailboxPolicy -Identity $policy -InstantMessagingEnabled $true
+```
+
+### TextMessagingEnabled
+- Recommended: `true`
+- Rationale: Allow SMS notifications for calendar/alerts.
+- Check:
+```powershell
+Get-OwaMailboxPolicy -Identity $policy | fl TextMessagingEnabled
+```
+- Configure:
+```powershell
+Set-OwaMailboxPolicy -Identity $policy -TextMessagingEnabled $true
+```
+
+### ActiveSyncIntegrationEnabled
+- Recommended: `false`
+- Rationale: Reduce legacy mobile integration surface via OWA.
+- Check:
+```powershell
+Get-OwaMailboxPolicy -Identity $policy | fl ActiveSyncIntegrationEnabled
+```
+- Configure:
+```powershell
+Set-OwaMailboxPolicy -Identity $policy -ActiveSyncIntegrationEnabled $false
+```
+
+### ContactsEnabled
+- Recommended: `true`
+- Check:
+```powershell
+Get-OwaMailboxPolicy -Identity $policy | fl ContactsEnabled
+```
+- Configure:
+```powershell
+Set-OwaMailboxPolicy -Identity $policy -ContactsEnabled $true
+```
+
+### LinkedInEnabled
+- Recommended: `false`
+- Rationale: Block third‑party social integration.
+- Check:
+```powershell
+Get-OwaMailboxPolicy -Identity $policy | fl LinkedInEnabled
+```
+- Configure:
+```powershell
+Set-OwaMailboxPolicy -Identity $policy -LinkedInEnabled $false
+```
+
+### MobileDeviceSyncEnabled
+- Recommended: `true`
+- Check:
+```powershell
+Get-OwaMailboxPolicy -Identity $policy | fl MobileDeviceSyncEnabled
+```
+- Configure:
+```powershell
+Set-OwaMailboxPolicy -Identity $policy -MobileDeviceSyncEnabled $true
+```
+
+### AllAddressListsEnabled
+- Recommended: `true`
+- Check:
+```powershell
+Get-OwaMailboxPolicy -Identity $policy | fl AllAddressListsEnabled
+```
+- Configure:
+```powershell
+Set-OwaMailboxPolicy -Identity $policy -AllAddressListsEnabled $true
+```
+
+### JournalingEnabled
+- Recommended: `false`
+- Rationale: Keep journaling out of end‑user OWA context (if used, handle centrally).
+- Check:
+```powershell
+Get-OwaMailboxPolicy -Identity $policy | fl JournalingEnabled
+```
+- Configure:
+```powershell
+Set-OwaMailboxPolicy -Identity $policy -JournalingEnabled $false
+```
+
+### NotesEnabled
+- Recommended: `true`
+- Check:
+```powershell
+Get-OwaMailboxPolicy -Identity $policy | fl NotesEnabled
+```
+- Configure:
+```powershell
+Set-OwaMailboxPolicy -Identity $policy -NotesEnabled $true
+```
+
+### RulesEnabled
+- Recommended: `true`
+- Check:
+```powershell
+Get-OwaMailboxPolicy -Identity $policy | fl RulesEnabled
+```
+- Configure:
+```powershell
+Set-OwaMailboxPolicy -Identity $policy -RulesEnabled $true
+```
+
+### RecoverDeletedItemsEnabled
+- Recommended: `true`
+- Check:
+```powershell
+Get-OwaMailboxPolicy -Identity $policy | fl RecoverDeletedItemsEnabled
+```
+- Configure:
+```powershell
+Set-OwaMailboxPolicy -Identity $policy -RecoverDeletedItemsEnabled $true
+```
+
+### ChangePasswordEnabled
+- Recommended: `true`
+- Check:
+```powershell
+Get-OwaMailboxPolicy -Identity $policy | fl ChangePasswordEnabled
+```
+- Configure:
+```powershell
+Set-OwaMailboxPolicy -Identity $policy -ChangePasswordEnabled $true
+```
+
+### ThemesEnabled
+- Recommended: `true`
+- Check:
+```powershell
+Get-OwaMailboxPolicy -Identity $policy | fl ThemesEnabled
+```
+- Configure:
+```powershell
+Set-OwaMailboxPolicy -Identity $policy -ThemesEnabled $true
+```
+
+### PremiumClientEnabled
+- Recommended: `true`
+- Rationale: Provide full OWA experience.
+- Check:
+```powershell
+Get-OwaMailboxPolicy -Identity $policy | fl PremiumClientEnabled
+```
+- Configure:
+```powershell
+Set-OwaMailboxPolicy -Identity $policy -PremiumClientEnabled $true
+```
+
+### EmailSignatureEnabled
+- Recommended: `true`
+- Check:
+```powershell
+Get-OwaMailboxPolicy -Identity $policy | fl EmailSignatureEnabled
+```
+- Configure:
+```powershell
+Set-OwaMailboxPolicy -Identity $policy -EmailSignatureEnabled $true
+```
+
+### WeatherEnabled
+- Recommended: `true`
+- Check:
+```powershell
+Get-OwaMailboxPolicy -Identity $policy | fl WeatherEnabled
+```
+- Configure:
+```powershell
+Set-OwaMailboxPolicy -Identity $policy -WeatherEnabled $true
+```
+
+### PlacesEnabled
+- Recommended: `false`
+- Rationale: Reduce exposure of location data in OWA UI.
+- Check:
+```powershell
+Get-OwaMailboxPolicy -Identity $policy | fl PlacesEnabled
+```
+- Configure:
+```powershell
+Set-OwaMailboxPolicy -Identity $policy -PlacesEnabled $false
+```
+
+### LocalEventsEnabled
+- Recommended: `false`
+- Check:
+```powershell
+Get-OwaMailboxPolicy -Identity $policy | fl LocalEventsEnabled
+```
+- Configure:
+```powershell
+Set-OwaMailboxPolicy -Identity $policy -LocalEventsEnabled $false
+```
+
+### InterestingCalendarsEnabled
+- Recommended: `false`
+- Rationale: Prevent subscription to public/third‑party calendars.
+- Check:
+```powershell
+Get-OwaMailboxPolicy -Identity $policy | fl InterestingCalendarsEnabled
+```
+- Configure:
+```powershell
+Set-OwaMailboxPolicy -Identity $policy -InterestingCalendarsEnabled $false
+```
+
+### CalendarEnabled
+- Recommended: `true`
+- Check:
+```powershell
+Get-OwaMailboxPolicy -Identity $policy | fl CalendarEnabled
+```
+- Configure:
+```powershell
+Set-OwaMailboxPolicy -Identity $policy -CalendarEnabled $true
+```
+
+### TasksEnabled
+- Recommended: `true`
+- Check:
+```powershell
+Get-OwaMailboxPolicy -Identity $policy | fl TasksEnabled
+```
+- Configure:
+```powershell
+Set-OwaMailboxPolicy -Identity $policy -TasksEnabled $true
+```
+
+### RemindersAndNotificationsEnabled
+- Recommended: `true`
+- Check:
+```powershell
+Get-OwaMailboxPolicy -Identity $policy | fl RemindersAndNotificationsEnabled
+```
+- Configure:
+```powershell
+Set-OwaMailboxPolicy -Identity $policy -RemindersAndNotificationsEnabled $true
+```
+
+### PublicFileAccessEnabled / PrivateFileAccessEnabled
+- Recommended: `PublicFileAccessEnabled = false`, `PrivateFileAccessEnabled = true`
+- Rationale: Disable public file link integrations while allowing private file access.
+- Check:
+```powershell
+Get-OwaMailboxPolicy -Identity $policy | fl PublicFileAccessEnabled,PrivateFileAccessEnabled
+```
+- Configure:
+```powershell
+Set-OwaMailboxPolicy -Identity $policy -PublicFileAccessEnabled $false -PrivateFileAccessEnabled $true
+```
+
+### OfflineAccessEnabled
+- Recommended: `Always`
+- Rationale: Enable offline resilience for OWA.
+- Check:
+```powershell
+Get-OwaMailboxPolicy -Identity $policy | fl OfflineAccessEnabled
+```
+- Configure:
+```powershell
+Set-OwaMailboxPolicy -Identity $policy -OfflineAccessEnabled Always
+```
